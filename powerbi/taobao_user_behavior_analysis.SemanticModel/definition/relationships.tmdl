@@ -1,0 +1,25 @@
+relationship eccacea5-ad7d-4cd9-8cbb-a106987fb236
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'taobao_behavior daily_behavior_summary'.behavior_date
+	toColumn: LocalDateTable_7b8e8fc3-847c-42d9-87a6-b675f0486a06.Date
+
+relationship 80ca5c14-ce7a-46ad-bfc0-da4a25039ec0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'taobao_behavior user_purchase_summary'.first_behavior_time
+	toColumn: LocalDateTable_6a9bae7e-935e-4a3e-9044-32794d0b7d80.Date
+
+relationship 2eb07869-9b47-44b9-b514-4adbf7919d39
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'taobao_behavior user_purchase_summary'.last_behavior_time
+	toColumn: LocalDateTable_e041aaa5-7052-4337-99c4-d4ce541c0838.Date
+
+relationship 2a539492-2903-4c9e-964b-fb2c43e82e0d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'taobao_behavior user_purchase_summary'.first_buy_time
+	toColumn: LocalDateTable_5e000c8a-8f96-407f-a572-61e06651e67d.Date
+
+relationship b2be4d0d-51a5-4d56-8aac-77995f3f3a70
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'taobao_behavior user_purchase_summary'.last_buy_time
+	toColumn: LocalDateTable_cf6541e4-1836-4c27-be50-a48bffda4096.Date
+

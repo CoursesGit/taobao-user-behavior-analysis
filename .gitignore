@@ -1,0 +1,28 @@
+# Raw and large datasets
+data_raw/
+data_sample/user_behavior_1m.csv
+**/UserBehavior.csv
+*.zip
+
+# Detailed outputs not included
+data_output/item_behavior_summary.csv
+data_output/user_purchase_summary.csv
+
+# Power BI local cache and settings
+**/.pbi/
+**/cache.abf
+**/localSettings.json
+**/editorSettings.json
+
+# Duplicate projects and development archives
+**/duplicate_project_bundle/
+**/powerbi_development_archive/
+**/*_backup*/
+**/backup/
+**/temp/
+
+# Temporary system files
+*.tmp
+~$*
+Thumbs.db
+.DS_Store

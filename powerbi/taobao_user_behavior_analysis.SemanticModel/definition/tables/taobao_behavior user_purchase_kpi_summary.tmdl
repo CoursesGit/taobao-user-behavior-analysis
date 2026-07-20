@@ -1,0 +1,91 @@
+table 'taobao_behavior user_purchase_kpi_summary'
+	lineageTag: 04cacae2-2749-4505-a424-1540d68442ab
+
+	measure 'Purchase Buyer Count Display' = VAR N = MAX('taobao_behavior user_purchase_kpi_summary'[buyer_cnt]) RETURN FORMAT(INT(N / 1000), "0") & "," & FORMAT(MOD(N, 1000), "000")
+		lineageTag: 223a2735-0dda-47e5-979a-e3506130e105
+
+	measure 'Repeat Buyer Count Display' = VAR N = MAX('taobao_behavior user_purchase_kpi_summary'[repeat_buyer_cnt]) RETURN FORMAT(INT(N / 1000), "0") & "," & FORMAT(MOD(N, 1000), "000")
+		lineageTag: e1e7ddfa-5b2b-462e-b94f-fcf207191be6
+
+	column user_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: a93914c9-8986-4e9b-9cc5-c14df2750c7e
+		summarizeBy: sum
+		sourceColumn: user_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column buyer_cnt
+		dataType: double
+		lineageTag: 4263abd8-1cf4-4555-93be-2d450946251b
+		summarizeBy: sum
+		sourceColumn: buyer_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column repeat_buyer_cnt
+		dataType: double
+		lineageTag: be2ec721-7b24-45f7-b4df-0c1117ffc883
+		summarizeBy: sum
+		sourceColumn: repeat_buyer_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column buyer_rate
+		dataType: double
+		lineageTag: e62ba7f3-2226-46b9-86a5-971804096d34
+		summarizeBy: sum
+		sourceColumn: buyer_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column repurchase_rate
+		dataType: double
+		lineageTag: 6493e62d-8b32-4810-b633-5b9b762c2579
+		summarizeBy: sum
+		sourceColumn: repurchase_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_buy_cnt
+		dataType: double
+		lineageTag: 535fed00-3c14-455e-8129-607d4d19a803
+		summarizeBy: sum
+		sourceColumn: total_buy_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_buy_cnt_per_buyer
+		dataType: double
+		lineageTag: 3ec84ff5-f431-401b-a858-044e28a99b29
+		summarizeBy: sum
+		sourceColumn: avg_buy_cnt_per_buyer
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'taobao_behavior user_purchase_kpi_summary' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "taobao_behavior", [ReturnSingleDatabase=true]),
+				    taobao_behavior_user_purchase_kpi_summary = Source{[Schema="taobao_behavior",Item="user_purchase_kpi_summary"]}[Data]
+				in
+				    taobao_behavior_user_purchase_kpi_summary
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

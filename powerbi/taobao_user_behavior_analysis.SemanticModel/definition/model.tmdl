@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["taobao_behavior behavior_funnel_summary","taobao_behavior category_conversion_summary","taobao_behavior daily_behavior_summary","taobao_behavior hourly_behavior_summary","taobao_behavior item_behavior_summary","taobao_behavior overview_summary","taobao_behavior user_buy_cnt_distribution","taobao_behavior user_purchase_kpi_summary","taobao_behavior user_purchase_summary"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'taobao_behavior behavior_funnel_summary'
+ref table 'taobao_behavior category_conversion_summary'
+ref table 'taobao_behavior daily_behavior_summary'
+ref table DateTableTemplate_46c82a81-1da3-4891-aada-e49e80282981
+ref table LocalDateTable_7b8e8fc3-847c-42d9-87a6-b675f0486a06
+ref table 'taobao_behavior hourly_behavior_summary'
+ref table 'taobao_behavior item_behavior_summary'
+ref table 'taobao_behavior overview_summary'
+ref table 'taobao_behavior user_buy_cnt_distribution'
+ref table 'taobao_behavior user_purchase_kpi_summary'
+ref table 'taobao_behavior user_purchase_summary'
+ref table LocalDateTable_6a9bae7e-935e-4a3e-9044-32794d0b7d80
+ref table LocalDateTable_e041aaa5-7052-4337-99c4-d4ce541c0838
+ref table LocalDateTable_5e000c8a-8f96-407f-a572-61e06651e67d
+ref table LocalDateTable_cf6541e4-1836-4c27-be50-a48bffda4096
+
+ref cultureInfo en-US
+

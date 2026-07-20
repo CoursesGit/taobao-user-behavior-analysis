@@ -1,0 +1,44 @@
+table 'taobao_behavior user_buy_cnt_distribution'
+	lineageTag: 1cb87ec9-73dd-452f-afd5-7bddcb8ce079
+
+	column buy_cnt_group
+		dataType: string
+		lineageTag: dd8db627-bad0-4c81-a2ba-efd2334b4873
+		summarizeBy: none
+		sourceColumn: buy_cnt_group
+		sortByColumn: sort_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 03357506-575b-41ed-bad0-057cbedbed44
+		summarizeBy: sum
+		sourceColumn: sort_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fbeff98-43d1-453e-ac1c-a426026aa349
+		summarizeBy: sum
+		sourceColumn: user_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'taobao_behavior user_buy_cnt_distribution' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "taobao_behavior", [ReturnSingleDatabase=true]),
+				    taobao_behavior_user_buy_cnt_distribution = Source{[Schema="taobao_behavior",Item="user_buy_cnt_distribution"]}[Data],
+				    #"Sorted Rows" = Table.Sort(taobao_behavior_user_buy_cnt_distribution,{{"buy_cnt_group", Order.Ascending}})
+				in
+				    #"Sorted Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

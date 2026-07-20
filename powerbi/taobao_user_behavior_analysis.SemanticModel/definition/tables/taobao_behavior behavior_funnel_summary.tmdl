@@ -1,0 +1,80 @@
+table 'taobao_behavior behavior_funnel_summary'
+	lineageTag: c9dbc392-0b14-4f84-80c9-bcac7515ac88
+
+	column step_no
+		dataType: int64
+		formatString: 0
+		lineageTag: f16ac0e2-2ea7-46ec-842c-6c4e2b97dc4c
+		summarizeBy: sum
+		sourceColumn: step_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column behavior_type
+		dataType: string
+		lineageTag: 39ea7ac0-8399-4003-bd7b-70f45c476b6b
+		summarizeBy: none
+		sourceColumn: behavior_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column behavior_name
+		dataType: string
+		lineageTag: b749a24d-d58b-4a74-b93b-4fb068981993
+		summarizeBy: none
+		sourceColumn: behavior_name
+		sortByColumn: step_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column behavior_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: d451c3cb-100a-4573-b651-df08d0fd8bf8
+		summarizeBy: sum
+		sourceColumn: behavior_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: 06b631f5-3396-4165-9b47-675928360dcf
+		summarizeBy: sum
+		sourceColumn: user_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column behavior_rate_from_pv
+		dataType: double
+		lineageTag: 1845a376-27fc-406a-8111-949130973d30
+		summarizeBy: sum
+		sourceColumn: behavior_rate_from_pv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column user_rate_from_pv
+		dataType: double
+		lineageTag: 95244e3c-c449-4bd9-a623-5125dad9f448
+		summarizeBy: sum
+		sourceColumn: user_rate_from_pv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'taobao_behavior behavior_funnel_summary' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "taobao_behavior", [ReturnSingleDatabase=true]),
+				    taobao_behavior_behavior_funnel_summary = Source{[Schema="taobao_behavior",Item="behavior_funnel_summary"]}[Data]
+				in
+				    taobao_behavior_behavior_funnel_summary
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

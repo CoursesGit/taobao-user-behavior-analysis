@@ -1,0 +1,5 @@
+step_no,behavior_type,behavior_name,behavior_cnt,user_cnt,behavior_rate_from_pv,user_rate_from_pv
+1,pv,浏览,895636,9706,1.0000,1.0000
+2,fav,收藏,28088,3882,0.0314,0.4000
+3,cart,加购,55447,7323,0.0619,0.7545
+4,buy,购买,20359,6689,0.0227,0.6892

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "analysis_page_03",
+  "displayName": "时间与类目/商品分析",
+  "displayOption": "FitToPage",
+  "height": 810,
+  "width": 1440,
+  "pageBinding": {
+    "name": "16b88a3a7f449cfb72a7",
+    "type": "Default",
+    "parameters": []
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F5F8FB'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "annotations": [
+    {
+      "value": "Codex PBIR build 2026-07-11",
+      "name": "builtBy"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+table 'taobao_behavior category_conversion_summary'
+	lineageTag: 55076401-cbf3-4cd4-b264-78e068cacf48
+
+	column category_id
+		dataType: string
+		lineageTag: 2dd44c81-e75e-4db1-8d17-0d33a8719876
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column behavior_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: 697f3549-97d8-4594-9510-5fdb29b378b7
+		summarizeBy: sum
+		sourceColumn: behavior_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: 13113975-7d7c-4d03-8736-62a1c72aa9e3
+		summarizeBy: sum
+		sourceColumn: user_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column pv_cnt
+		dataType: double
+		lineageTag: 93450b97-ba83-4545-a84e-19a37df4422b
+		summarizeBy: sum
+		sourceColumn: pv_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fav_cnt
+		dataType: double
+		lineageTag: 24a70074-908a-404e-8918-ebc7f79807f3
+		summarizeBy: sum
+		sourceColumn: fav_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cart_cnt
+		dataType: double
+		lineageTag: ae776ae9-f7a6-4072-b75d-ef3d0fa7d91c
+		summarizeBy: sum
+		sourceColumn: cart_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column buy_cnt
+		dataType: double
+		lineageTag: 709a6874-2efa-4055-9bf5-d838520f9a3b
+		summarizeBy: sum
+		sourceColumn: buy_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column buyer_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: 47ff0de0-e006-45eb-bcfd-daecb715d0d7
+		summarizeBy: sum
+		sourceColumn: buyer_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column pv_to_buy_rate
+		dataType: double
+		lineageTag: 239e9c7c-b1d6-4ca2-a2bf-62eec8bf9b10
+		summarizeBy: sum
+		sourceColumn: pv_to_buy_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column buyer_rate
+		dataType: double
+		lineageTag: 6f291df8-9d0e-4b55-8865-47e517c10854
+		summarizeBy: sum
+		sourceColumn: buyer_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'taobao_behavior category_conversion_summary' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "taobao_behavior", [ReturnSingleDatabase=true]),
+				    taobao_behavior_category_conversion_summary = Source{[Schema="taobao_behavior",Item="category_conversion_summary"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(taobao_behavior_category_conversion_summary,{{"category_id", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

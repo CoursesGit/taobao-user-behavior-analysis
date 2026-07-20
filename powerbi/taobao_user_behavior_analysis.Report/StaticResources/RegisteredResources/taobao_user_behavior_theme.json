@@ -1,0 +1,56 @@
+{
+  "name": "Taobao Page-by-page refined",
+  "dataColors": [
+    "#078A97",
+    "#F4B400",
+    "#FF6B20",
+    "#2468D8",
+    "#2F6BFF"
+  ],
+  "background": "#F5F8FB",
+  "foreground": "#14213D",
+  "tableAccent": "#078A97",
+  "textClasses": {
+    "label": {
+      "color": "#667085",
+      "fontFace": "Microsoft YaHei UI",
+      "fontSize": 9
+    },
+    "title": {
+      "color": "#14213D",
+      "fontFace": "Microsoft YaHei UI",
+      "fontSize": 13
+    },
+    "callout": {
+      "color": "#14213D",
+      "fontFace": "Microsoft YaHei UI",
+      "fontSize": 27
+    },
+    "header": {
+      "color": "#14213D",
+      "fontFace": "Microsoft YaHei UI",
+      "fontSize": 10
+    }
+  },
+  "visualStyles": {
+    "cardVisual": {
+      "*": {
+        "layout": [
+          {
+            "backgroundShow": false,
+            "rectangleRoundedCurve": 0,
+            "$id": "default",
+            "paddingUniform": 7,
+            "backgroundTransparency": 0,
+            "backgroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "paddingIndividual": false
+          }
+        ]
+      }
+    }
+  }
+}

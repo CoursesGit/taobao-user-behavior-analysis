@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1189,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 586,
+            "y": 50
+          },
+          "nodeIndex": "taobao_behavior behavior_funnel_summary",
+          "nodeLineageTag": "c9dbc392-0b14-4f84-80c9-bcac7515ac88",
+          "size": {
+            "height": 244,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 25
+          },
+          "nodeIndex": "taobao_behavior category_conversion_summary",
+          "nodeLineageTag": "55076401-cbf3-4cd4-b264-78e068cacf48",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 25
+          },
+          "nodeIndex": "taobao_behavior daily_behavior_summary",
+          "nodeLineageTag": "960ebfb2-0373-4194-96af-69b00dc2bc48",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 25
+          },
+          "nodeIndex": "taobao_behavior hourly_behavior_summary",
+          "nodeLineageTag": "9ce67d7a-cd33-43fc-a6b8-099fe6686e80",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 25
+          },
+          "nodeIndex": "taobao_behavior item_behavior_summary",
+          "nodeLineageTag": "75137068-6922-4c44-8369-65955c09c63a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 334,
+            "y": -25
+          },
+          "nodeIndex": "taobao_behavior overview_summary",
+          "nodeLineageTag": "411ee56c-3da9-4f67-9d95-0a58254535ac",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 99
+          },
+          "nodeIndex": "taobao_behavior user_buy_cnt_distribution",
+          "nodeLineageTag": "1cb87ec9-73dd-452f-afd5-7bddcb8ce079",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "taobao_behavior user_purchase_kpi_summary",
+          "nodeLineageTag": "04cacae2-2749-4505-a424-1540d68442ab",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 25
+          },
+          "nodeIndex": "taobao_behavior user_purchase_summary",
+          "nodeLineageTag": "0e3bd2ac-b358-41b5-b218-56c79b50620b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,116 @@
+table 'taobao_behavior hourly_behavior_summary'
+	lineageTag: 9ce67d7a-cd33-43fc-a6b8-099fe6686e80
+
+	measure 每小时行为次数_万 = DIVIDE(SUM('taobao_behavior hourly_behavior_summary'[behavior_cnt]), 10000)
+		formatString: 0.00
+		lineageTag: 77f3e4a7-bde8-4e58-9136-4de6aa761da9
+
+	column behavior_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 4064667b-00da-4bde-bfd5-82455d7f9305
+		summarizeBy: sum
+		sourceColumn: behavior_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column behavior_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: fecfcb3f-5448-42a1-b9d4-2e1595f50324
+		summarizeBy: sum
+		sourceColumn: behavior_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_user_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: ec2c9bce-cc4a-42fd-ab29-a61a1e14797a
+		summarizeBy: sum
+		sourceColumn: active_user_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column pv_cnt
+		dataType: double
+		lineageTag: a7488173-1f6e-4a08-8041-88940781c099
+		summarizeBy: sum
+		sourceColumn: pv_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fav_cnt
+		dataType: double
+		lineageTag: 7d7f0315-5e8c-4d79-990d-9bf2b26d4439
+		summarizeBy: sum
+		sourceColumn: fav_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cart_cnt
+		dataType: double
+		lineageTag: 7e52f49f-87e5-4d2e-b93e-fa56278f4345
+		summarizeBy: sum
+		sourceColumn: cart_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column buy_cnt
+		dataType: double
+		lineageTag: d7338575-38a0-466b-9e1e-89029bb218e4
+		summarizeBy: sum
+		sourceColumn: buy_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column buyer_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: 236c1e1f-7731-4789-9337-c9de3ed83da2
+		summarizeBy: sum
+		sourceColumn: buyer_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column buyer_rate
+		dataType: double
+		lineageTag: 891d39ea-3f49-45a9-a5c8-2c0dac69ea26
+		summarizeBy: sum
+		sourceColumn: buyer_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pv_to_buy_rate
+		dataType: double
+		lineageTag: 0101999d-5fa7-4f86-a202-41da712fe610
+		summarizeBy: sum
+		sourceColumn: pv_to_buy_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'taobao_behavior hourly_behavior_summary' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "taobao_behavior", [ReturnSingleDatabase=true]),
+				    taobao_behavior_hourly_behavior_summary = Source{[Schema="taobao_behavior",Item="hourly_behavior_summary"]}[Data]
+				in
+				    taobao_behavior_hourly_behavior_summary
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
