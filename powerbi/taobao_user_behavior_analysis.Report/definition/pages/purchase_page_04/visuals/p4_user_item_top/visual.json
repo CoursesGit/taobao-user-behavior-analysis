@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "p4_user_item_top",
   "position": {
-    "x": 22.719512195121951,
+    "x": 23.707317073170731,
     "y": 484.02439024390242,
     "z": 12000,
-    "height": 277.57317073170731,
+    "height": 288.4390243902439,
     "width": 808.02439024390242,
     "tabOrder": 19000
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,119 +23,13 @@
                       "Entity": "taobao_behavior user_purchase_summary"
                     }
                   },
-                  "Property": "user_id"
+                  "Property": "购买频次分组"
                 }
               },
-              "queryRef": "taobao_behavior user_purchase_summary.user_id",
-              "nativeQueryRef": "用户ID",
+              "queryRef": "taobao_behavior user_purchase_summary.购买频次分组",
+              "nativeQueryRef": "购买频次分组",
               "active": true,
-              "displayName": "用户ID"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "taobao_behavior user_purchase_summary"
-                    }
-                  },
-                  "Property": "user_id"
-                }
-              },
-              "queryRef": "taobao_behavior user_purchase_summary.user_id",
-              "nativeQueryRef": "用户ID",
-              "active": true,
-              "displayName": "用户ID"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "taobao_behavior user_purchase_summary"
-                        }
-                      },
-                      "Property": "buy_cnt"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(taobao_behavior user_purchase_summary.buy_cnt)",
-              "nativeQueryRef": "buy_cnt",
-              "active": true,
-              "displayName": "购买次数",
-              "format": "#,0"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "taobao_behavior user_purchase_summary"
-                        }
-                      },
-                      "Property": "bought_item_cnt"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(taobao_behavior user_purchase_summary.bought_item_cnt)",
-              "nativeQueryRef": "购买商品种类数",
-              "active": true,
-              "displayName": "购买商品种类数",
-              "format": "#,0"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "taobao_behavior user_purchase_summary"
-                    }
-                  },
-                  "Property": "Avg Purchases per Product"
-                }
-              },
-              "queryRef": "taobao_behavior user_purchase_summary.Avg Purchases per Product",
-              "nativeQueryRef": "单商品平均购买次数",
-              "active": true,
-              "displayName": "单商品平均购买次数"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "taobao_behavior user_purchase_summary"
-                        }
-                      },
-                      "Property": "bought_item_cnt"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(taobao_behavior user_purchase_summary.bought_item_cnt)",
-              "nativeQueryRef": "购买商品种类数",
-              "active": true,
-              "displayName": "购买商品种类数",
-              "format": "#,0"
+              "displayName": "购买频次"
             }
           ]
         },
@@ -149,15 +43,34 @@
                       "Entity": "taobao_behavior user_purchase_summary"
                     }
                   },
-                  "Property": "Avg Purchases per Product"
+                  "Property": "平均活跃天数"
                 }
               },
-              "queryRef": "taobao_behavior user_purchase_summary.Avg Purchases per Product",
-              "nativeQueryRef": "单商品平均购买次数",
-              "displayName": "单商品平均购买次数"
+              "queryRef": "taobao_behavior user_purchase_summary.平均活跃天数",
+              "nativeQueryRef": "平均活跃天数",
+              "active": true,
+              "displayName": "平均活跃天数",
+              "format": "0.00"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "taobao_behavior user_purchase_summary"
+                  }
+                },
+                "Property": "购买频次排序"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -174,194 +87,475 @@
           }
         }
       ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "bubbles": [
-        {
-          "properties": {
-            "bubbleSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "-20D"
-                }
-              }
-            },
-            "markerRangeType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'auto'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "fillPoint": [
-        {
-          "properties": {}
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "defaultColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#078A97'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
       "valueAxis": [
         {
           "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "y1AxisReferenceLine": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 4,
-                      "Percent": -0.25
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "25D"
-                }
-              }
-            },
-            "style": {
-              "expr": {
-                "Literal": {
-                  "Value": "'solid'"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'back'"
-                }
-              }
-            },
-            "dataLabelShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "dataLabelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 4,
-                      "Percent": -0.25
-                    }
-                  }
-                }
-              }
-            },
-            "dataLabelDecimalPoints": {
+            "start": {
               "expr": {
                 "Literal": {
                   "Value": "0D"
                 }
               }
             },
-            "dataLabelHorizontalPosition": {
+            "gridlineShow": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "true"
                 }
               }
             },
-            "dataLabelVerticalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'above'"
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E7EEF5'"
+                    }
+                  }
                 }
               }
             },
-            "dataLabelText": {
+            "gridlineTransparency": {
               "expr": {
                 "Literal": {
-                  "Value": "'Value'"
+                  "Value": "75D"
                 }
               }
             },
-            "shadeShow": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Microsoft YaHei UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#667085'"
+                    }
+                  }
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'平均活跃天数（天）'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "gridlineShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Microsoft YaHei UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#667085'"
+                    }
+                  }
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'购买频次分组'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#475467'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Microsoft YaHei UI'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Microsoft YaHei UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "enableTitleDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableValueDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableDetailDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'InsideEnd'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F6D365'"
+                    }
+                  }
+                }
+              }
+            },
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F6D365'"
+                    }
+                  }
+                }
+              }
             }
           },
           "selector": {
-            "id": "page3_y_constant_1"
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "taobao_behavior user_purchase_summary"
+                          }
+                        },
+                        "Property": "购买频次分组"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'1次购买'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F6A623'"
+                    }
+                  }
+                }
+              }
+            },
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F6A623'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "taobao_behavior user_purchase_summary"
+                          }
+                        },
+                        "Property": "购买频次分组"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'2–3次购买'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F57C00'"
+                    }
+                  }
+                }
+              }
+            },
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F57C00'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "taobao_behavior user_purchase_summary"
+                          }
+                        },
+                        "Property": "购买频次分组"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'4–5次购买'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D84315'"
+                    }
+                  }
+                }
+              }
+            },
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D84315'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "taobao_behavior user_purchase_summary"
+                          }
+                        },
+                        "Property": "购买频次分组"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'6次及以上购买'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       ]
@@ -436,6 +630,19 @@
           }
         }
       ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "visualHeader": [
         {
           "properties": {
@@ -476,7 +683,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'▌  购买广度与重复购买强度 （购买用户）'"
+                  "Value": "'▌  不同购买频次用户的平均活跃天数'"
                 }
               }
             },
@@ -513,6 +720,58 @@
               }
             },
             "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'单位：天｜仅表示样本期内的相关现象，不代表因果关系'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Microsoft YaHei UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#667085'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -585,7 +844,7 @@
     },
     {
       "name": "analysisRole",
-      "value": "purchase_depth_breadth_scatter_all_buyers"
+      "value": "avg_active_days_by_purchase_frequency_explicit_labels"
     }
   ]
 }

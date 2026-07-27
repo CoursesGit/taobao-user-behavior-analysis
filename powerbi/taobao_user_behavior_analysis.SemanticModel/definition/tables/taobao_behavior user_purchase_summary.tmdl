@@ -12,6 +12,15 @@ table 'taobao_behavior user_purchase_summary'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 平均活跃天数 =
+
+			CALCULATE(
+			    AVERAGE('taobao_behavior user_purchase_summary'[active_day_cnt]),
+			    'taobao_behavior user_purchase_summary'[buy_cnt] >= 1
+			)
+		formatString: 0.00
+		lineageTag: 121b5d6d-102b-4512-9a92-4f1bf966fd08
+
 	column user_id
 		dataType: string
 		lineageTag: adf59e37-fbab-4e2a-98be-a166caa9504d
@@ -160,6 +169,38 @@ table 'taobao_behavior user_purchase_summary'
 		sourceColumn: is_repeat_buyer
 
 		annotation SummarizationSetBy = Automatic
+
+	column 购买频次分组 =
+
+			SWITCH(
+			    TRUE(),
+			    'taobao_behavior user_purchase_summary'[buy_cnt] = 1, "1次购买",
+			    'taobao_behavior user_purchase_summary'[buy_cnt] >= 2 && 'taobao_behavior user_purchase_summary'[buy_cnt] <= 3, "2–3次购买",
+			    'taobao_behavior user_purchase_summary'[buy_cnt] >= 4 && 'taobao_behavior user_purchase_summary'[buy_cnt] <= 5, "4–5次购买",
+			    'taobao_behavior user_purchase_summary'[buy_cnt] >= 6, "6次及以上购买",
+			    BLANK()
+			)
+		lineageTag: b3d8b253-fb2f-4c9d-8446-35ef66918d89
+		summarizeBy: none
+		sortByColumn: 购买频次排序
+
+		annotation SummarizationSetBy = User
+
+	column 购买频次排序 =
+
+			SWITCH(
+			    TRUE(),
+			    'taobao_behavior user_purchase_summary'[buy_cnt] = 1, 1,
+			    'taobao_behavior user_purchase_summary'[buy_cnt] >= 2 && 'taobao_behavior user_purchase_summary'[buy_cnt] <= 3, 2,
+			    'taobao_behavior user_purchase_summary'[buy_cnt] >= 4 && 'taobao_behavior user_purchase_summary'[buy_cnt] <= 5, 3,
+			    'taobao_behavior user_purchase_summary'[buy_cnt] >= 6, 4,
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: d968d539-5a95-4c10-be61-53c8fd450aa6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
 
 	partition 'taobao_behavior user_purchase_summary' = m
 		mode: import

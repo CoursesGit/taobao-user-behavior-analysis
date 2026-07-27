@@ -1,0 +1,39 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+    "name":  "fe998a5be0756308ce99",
+    "position":  {
+                     "x":  620.34146341463406,
+                     "y":  714.18292682926824,
+                     "z":  37002,
+                     "height":  32.597560975609753,
+                     "width":  135.32926829268291,
+                     "tabOrder":  37002
+                 },
+    "visual":  {
+                   "visualType":  "textbox",
+                   "objects":  {
+                                   "general":  [
+                                                   {
+                                                       "properties":  {
+                                                                          "paragraphs":  [
+                                                                                             {
+                                                                                                 "textRuns":  [
+                                                                                                                  {
+                                                                                                                      "value":  "6次及以上购买",
+                                                                                                                      "textStyle":  {
+                                                                                                                                        "fontFamily":  "Microsoft YaHei UI",
+                                                                                                                                        "fontSize":  "10pt",
+                                                                                                                                        "color":  "#14213d"
+                                                                                                                                    }
+                                                                                                                  }
+                                                                                                              ],
+                                                                                                 "horizontalTextAlignment":  "center"
+                                                                                             }
+                                                                                         ]
+                                                                      }
+                                                   }
+                                               ]
+                               },
+                   "drillFilterOtherVisuals":  true
+               }
+}
